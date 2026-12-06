@@ -1,10 +1,14 @@
-# Akıllı Notlar (SRS)
+# Note2Card — Akıllı Notlar (SRS)
 
-Kişisel ders notlarını (yapıştırılan metin, fotoğraf veya PDF) yapay zeka ile analiz ederek otomatik **konu özeti**, **bilgi kartları** ve **interaktif test soruları** oluşturan; **SM-2 aralıklı tekrar (SRS)** algoritmasıyla kalıcı öğrenme sağlayan, **tamamen cihaz içi (offline-first)** çalışan modern bir Flutter mobil öğrenme uygulamasıdır.
+[Türkçe](#türkçe) · [English](#english)
 
 ---
 
-## Temel Özellikler
+## Türkçe
+
+Kişisel ders notlarını (yapıştırılan metin, fotoğraf veya PDF) yapay zeka ile analiz ederek otomatik **konu özeti**, **bilgi kartları** ve **interaktif test soruları** oluşturan; **SM-2 aralıklı tekrar (SRS)** algoritmasıyla kalıcı öğrenme sağlayan, **tamamen cihaz içi (offline-first)** çalışan modern bir Flutter mobil öğrenme uygulamasıdır.
+
+### Temel Özellikler
 
 - **Yapay Zeka Destekli Not Analizi (Google Gemini REST API):**
   - El yazısı/metin çıktısını (ör. Samsung Notes) yapıştırın veya opsiyonel olarak galeri/kamera fotoğrafı ya da PDF ekleyin.
@@ -27,9 +31,7 @@ Kişisel ders notlarını (yapıştırılan metin, fotoğraf veya PDF) yapay zek
   - Harici grafik paketi olmadan saf Flutter widget'larıyla 7 günlük aktivite çubuk grafiği, kart ustalık dağılımı (Yeni / Öğreniliyor / Ustalaşıldı), zayıf konulara göre sıralı başarı oranları ve günlük seri (streak) takibi.
   - Açık, Koyu ve Sistem teması destekli Material 3 tasarım.
 
----
-
-## Teknoloji Yığını
+### Teknoloji Yığını
 
 - **Framework:** Flutter (Dart, Null Safety, Material 3)
 - **Yerel Veritabanı:** `sqflite`, `path`
@@ -37,20 +39,18 @@ Kişisel ders notlarını (yapıştırılan metin, fotoğraf veya PDF) yapay zek
 - **Yapay Zeka İstemcisi:** Doğrudan `http` ile Google Gemini REST API
 - **Diğer Paketler:** `shared_preferences`, `flutter_tts`, `image_picker`, `file_picker`, `path_provider`, `share_plus`
 
----
+### Kurulum
 
-## Kurulum
-
-### Gereksinimler
+#### Gereksinimler
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart `>=3.6.0`)
 - Android Studio / Android SDK veya Xcode (hedef platforma göre)
 
-### Projeyi Çalıştırma
+#### Projeyi Çalıştırma
 
 ```bash
 # 1. Depoyu klonlayın
-git clone https://github.com/ismailmirzaa-code/akilli-notlar-srs.git
-cd akilli-notlar-srs
+git clone https://github.com/ismailmirzaa-code/Note2Card.git
+cd Note2Card
 
 # 2. Bağımlılıkları yükleyin
 flutter pub get
@@ -62,9 +62,7 @@ flutter test
 flutter run
 ```
 
----
-
-## Gemini API Anahtarı Nasıl Alınır ve Eklenir?
+### Gemini API Anahtarı Nasıl Alınır ve Eklenir?
 
 Bu proje güvenlik nedeniyle **hiçbir sabitlenmiş (hardcoded) API anahtarı içermez**. Not analiz özelliğini kullanmak için kendi ücretsiz Google Gemini API anahtarınızı uygulama içinden girebilirsiniz:
 
@@ -79,16 +77,88 @@ Bu proje güvenlik nedeniyle **hiçbir sabitlenmiş (hardcoded) API anahtarı i�
 
 ---
 
-## Proje Yapısı
+## English
+
+**Note2Card** is a clean, minimalist, **offline-first** Flutter mobile learning app that analyzes your personal study notes (pasted text, photos, or PDFs) with AI to automatically generate **topic summaries**, **flashcards**, and **interactive quiz questions**, powered by the **SM-2 Spaced Repetition System (SRS)** and a local SQLite database.
+
+### Key Features
+
+- **AI-Powered Note Analysis (Google Gemini REST API):**
+  - Paste handwritten-to-text notes (e.g., Samsung Notes) or optionally attach gallery/camera images or PDF files.
+  - Automatically fixes OCR/spelling mistakes and German special characters (`ä, ö, ü, ß`).
+  - Never saves blindly to the database: review, edit, add, or delete generated topics, summaries, flashcards, and questions on the **Preview & Edit** screen before saving.
+- **Two Course Modes:**
+  - **Language Mode** (`de-DE`, `en-US`, `fr-FR`, `es-ES`, etc.): Color-coded German article badges (`der` blue, `die` red, `das` green), plural/irregular verb (Perfekt) forms, example sentences, text-to-speech pronunciation (`flutter_tts`), and a one-tap `ä, ö, ü, ß` keyboard helper bar.
+  - **General Course Mode:** Focused on concept–definition cards, clear explanations, and topic summaries without language-specific clutter.
+- **SM-2 Spaced Repetition & 3 Study Modes:**
+  - **Daily Smart Review:** Reviews cards due today (`next_review_date <= today`) along with related questions.
+  - **Topic-Focused Study:** Practices all cards and questions belonging to a single topic.
+  - **Mixed Exam:** Randomized 10- or 20-question test spanning all topics in a course.
+- **4 Question Types & Weak Points List:**
+  - 3D flip **Flashcards** (Hard / Medium / Easy), **Multiple Choice** (AI-generated + dynamically derived 4-option questions from your card pool), **Fill-in-the-Blank / Typing**, and **Article Selection (`der / die / das`)**.
+  - Missed items automatically enter the **Weak Points** list and are cleared once answered correctly twice in a row in Weak Points mode.
+- **100% Local SQLite Storage & JSON Backup/Restore:**
+  - No backend or account required; all courses, topics, cards, questions, and study logs live locally in SQLite (`sqflite`).
+  - One-tap full JSON export/share and schema-validated import with **Overwrite** or **Merge** options.
+- **Pure-Flutter Statistics & Streak Tracking:**
+  - Zero external chart libraries: last-7-days bar chart, card mastery distribution bar (New / Learning / Mastered), weakest-first topic accuracy list, and daily streak tracking built with pure Flutter widgets and Material 3 Light/Dark/System themes.
+
+### Tech Stack
+
+- **Framework:** Flutter (Dart, Null Safety, Material 3)
+- **Local Database:** `sqflite`, `path`
+- **State Management:** `provider`
+- **AI Integration:** Direct `http` calls to the Google Gemini REST API
+- **Other Packages:** `shared_preferences`, `flutter_tts`, `image_picker`, `file_picker`, `path_provider`, `share_plus`
+
+### Getting Started
+
+#### Prerequisites
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (Dart `>=3.6.0`)
+- Android Studio / Android SDK or Xcode (depending on target platform)
+
+#### Run Locally
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/ismailmirzaa-code/Note2Card.git
+cd Note2Card
+
+# 2. Install dependencies
+flutter pub get
+
+# 3. Run unit and widget tests
+flutter test
+
+# 4. Run on a device or emulator
+flutter run
+```
+
+### How to Get & Configure Your Free Gemini API Key
+
+For security, this repository **does not contain any hardcoded API keys**. To use AI note analysis, bring your own free Google Gemini API key inside the app:
+
+1. Visit [Google AI Studio](https://aistudio.google.com/apikey) and sign in with your Google account.
+2. Click **Create API key** to generate a free Gemini API key (starts with `AIza...`) and copy it.
+3. Open the app and navigate to the **Ayarlar (Settings)** tab.
+4. Paste your key into the **Gemini API Anahtarı (Gemini API Key)** field.
+5. Optionally adjust the **Model Adı (Model Name)** field to the Gemini model you prefer (e.g. `gemini-2.5-flash` or another supported model).
+6. Tap **API Ayarlarını Kaydet (Save API Settings)**.
+
+> **Privacy & Security Note:** Your API key is stored solely on your device in local `SharedPreferences`, sent directly to the Google Gemini REST API endpoint, and is **never included** in exported JSON backups.
+
+---
+
+## Project Structure / Proje Yapısı
 
 ```text
 lib/
 ├── main.dart
-├── models/       # Ders, konu, kart, soru, çalışma kaydı ve istatistik modelleri
+├── models/       # Course, topic, card, question, study log, and stats models
 ├── providers/    # SettingsProvider, CourseProvider, StudySessionController
-├── screens/      # Bugün, Dersler, İstatistik, Ayarlar, Not Ekleme, Önizleme, Çalışma
-├── services/     # SQLite, Gemini REST API, SM-2 SRS, TTS, JSON Yedekleme
-├── theme/        # Material 3 Açık/Koyu tema ve Almanca artikel renkleri
-└── widgets/      # Flashcard, MCQ, Boşluk Doldurma, Artikel, Klavye Barı, Grafikler
-test/             # Model, Gemini JSON ayrıştırma, SRS/çalışma motoru ve yedekleme testleri
+├── screens/      # Today, Courses, Stats, Settings, Add Note, Preview, Study Session
+├── services/     # SQLite, Gemini REST API, SM-2 SRS, TTS, JSON Backup/Restore
+├── theme/        # Material 3 Light/Dark themes and German article colors
+└── widgets/      # Flashcard, MCQ, Fill-Blank, Article Choice, Char Bar, Pure-Flutter Charts
+test/             # Model, Gemini JSON parsing, SRS/study engine, backup, and widget tests
 ```
