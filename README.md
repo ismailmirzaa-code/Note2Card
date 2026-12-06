@@ -50,14 +50,24 @@ Herhangi bir kod bilgisi veya bilgisayar kurulumu gerekmeden **Note2Card** uygul
 2. **Uygulamayı Kurun:**
    - İndirdiğiniz `app-release.apk` dosyasına dokunun.
    - Android güvenlik uyarısı çıkarsa **Ayarlar → Bu kaynaktan izin ver (Bilinmeyen kaynaklardan uygulama yükle)** seçeneğini açıp kurulumu tamamlayın.
-3. **Ücretsiz Gemini API Anahtarınızı Alın ve Ekleyin:**
-   - Tarayıcınızda [Google AI Studio](https://aistudio.google.com/apikey) sayfasına gidin ve Google hesabınızla giriş yapın.
-   - **Create API key** butonuna tıklayarak ücretsiz Gemini API anahtarınızı oluşturun ve kopyalayın (`AIza...` ile başlar).
-   - **Note2Card** uygulamasını açın ve alt menüden **Ayarlar** sekmesine geçin.
-   - **Yapay Zeka (Gemini API)** kartındaki **Gemini API Anahtarı** kutusuna anahtarınızı yapıştırın (isterseniz **Model Adı** alanını tercih ettiğiniz Gemini modeline göre güncelleyebilirsiniz).
-   - **API Ayarlarını Kaydet** butonuna dokunun. Artık ders oluşturup notlarınızı yapay zeka ile kartlara dönüştürebilirsiniz!
+3. **API Anahtarınızı Ekleyin:**
+   - Kurulumdan sonra yapay zeka ile not analizini etkinleştirmek için hemen aşağıdaki rehberi izleyerek ücretsiz Gemini API anahtarınızı **Ayarlar** sekmesine ekleyin.
 
-> **Gizlilik ve Güvenlik Notu:** Uygulama hiçbir sabitlenmiş (hardcoded) API anahtarı içermez. Girdiğiniz API anahtarı yalnızca telefonunuzdaki yerel uygulama tercihlerinde (`SharedPreferences`) saklanır, doğrudan Google Gemini API uç noktasına gönderilir ve JSON yedek dosyalarına **dahil edilmez**.
+### Gemini API Anahtarı Nasıl Alınır ve Eklenir?
+
+**Note2Card**, güvenlik nedeniyle içinde hiçbir sabitlenmiş (hardcoded) API anahtarı barındırmaz. Notlarınızı yapay zeka ile analiz etmek için kendi **ücretsiz** Google Gemini API anahtarınızı 1 dakikada oluşturup uygulamaya ekleyebilirsiniz:
+
+> **Tamamen Ücretsizdir (Free Tier):** Kişisel çalışma ve not analizi için Google Gemini API'nin ücretsiz katmanı (**Free tier**) fazlasıyla yeterlidir. Anahtar oluşturmak için **kredi kartı veya faturalandırma bilgisi gerekmez**.
+
+1. Telefonunuzdan veya bilgisayarınızdan [https://aistudio.google.com](https://aistudio.google.com) adresine gidin ve **Google hesabınızla** giriş yapın.
+2. Sol menüden **"Get API key"** seçeneğine tıklayın.
+3. Açılan sayfada **"Create API key"** butonuna basın, bir proje seçerek (veya yeni bir proje oluşturarak) anahtarınızı oluşturun.
+4. Oluşturulan **`AIza...`** ile başlayan API anahtarını kopyalayın.
+5. **Note2Card** uygulamasını açın ve alt menüden **Ayarlar** sekmesine geçin.
+6. **Yapay Zeka (Gemini API)** kartındaki **Gemini API Anahtarı** alanına kopyaladığınız anahtarı yapıştırın (isterseniz **Model Adı** alanını tercih ettiğiniz Gemini modeline göre güncelleyebilirsiniz).
+7. **API Ayarlarını Kaydet** butonuna dokunun. Artık ders oluşturup notlarınızı yapay zeka ile kartlara ve testlere dönüştürebilirsiniz!
+
+> **Gizlilik ve Güvenlik Notu:** Girdiğiniz API anahtarı yalnızca telefonunuzdaki yerel uygulama tercihlerinde (`SharedPreferences`) saklanır, doğrudan Google Gemini API uç noktasına gönderilir ve JSON yedek dosyalarına **dahil edilmez**.
 
 ### Geliştiriciler İçin Kaynak Koddan Derleme (İsteğe Bağlı)
 
@@ -127,14 +137,24 @@ You don't need any coding knowledge or development tools to install **Note2Card*
 2. **Install the App:**
    - Tap the downloaded `app-release.apk` file.
    - If Android prompts you, enable **Allow from this source (Install unknown apps)** in Settings and complete the installation.
-3. **Get & Enter Your Free Gemini API Key:**
-   - Go to [Google AI Studio](https://aistudio.google.com/apikey) in your browser and sign in with your Google account.
-   - Click **Create API key** to generate a free Gemini API key (starts with `AIza...`) and copy it.
-   - Launch **Note2Card** and open the **Ayarlar (Settings)** tab from the bottom navigation bar.
-   - Paste your key into the **Gemini API Anahtarı (Gemini API Key)** field (you can also customize the **Model Adı / Model Name** field if desired).
-   - Tap **API Ayarlarını Kaydet (Save API Settings)**. You're ready to create courses and turn your notes into flashcards and quizzes!
+3. **Add Your API Key:**
+   - Follow the step-by-step guide right below to create your free Gemini API key and paste it into the **Settings (Ayarlar)** tab.
 
-> **Privacy & Security Note:** This app contains **no hardcoded API keys**. Your API key is stored solely on your device in local `SharedPreferences`, sent directly to the Google Gemini REST API endpoint, and is **never included** in exported JSON backups.
+### How to Get and Add a Gemini API Key
+
+For security, **Note2Card** does not include any hardcoded API keys. You can generate your own **free** Google Gemini API key in under a minute and add it inside the app:
+
+> **100% Free (Free Tier):** Google Gemini's **Free tier** is more than enough for personal studying and note analysis. **No credit card or billing setup is required** to create a key.
+
+1. Open [https://aistudio.google.com](https://aistudio.google.com) in your browser and sign in with your **Google account**.
+2. From the left navigation menu, click **"Get API key"**.
+3. Click **"Create API key"**, select a project (or create a new one), and generate your key.
+4. Copy the generated API key starting with **`AIza...`**.
+5. Open **Note2Card** on your phone and go to the **Ayarlar (Settings)** tab from the bottom navigation bar.
+6. Paste your key into the **Gemini API Anahtarı (Gemini API Key)** field inside the AI settings card (you can also customize the **Model Adı / Model Name** field if desired).
+7. Tap **API Ayarlarını Kaydet (Save API Settings)**. You're ready to create courses and turn your notes into flashcards and quizzes!
+
+> **Privacy & Security Note:** Your API key is stored solely on your device in local `SharedPreferences`, sent directly to the Google Gemini REST API endpoint, and is **never included** in exported JSON backups.
 
 ### Building from Source for Developers (Optional)
 
