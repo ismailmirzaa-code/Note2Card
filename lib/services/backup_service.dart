@@ -309,7 +309,7 @@ class BackupService {
     final now = payload.exportedAt;
     final stamp =
         '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}';
-    final fileName = 'akilli_notlar_yedek_$stamp.json';
+    final fileName = 'note2card_yedek_$stamp.json';
 
     try {
       final tempDir = await getTemporaryDirectory();
@@ -318,9 +318,9 @@ class BackupService {
 
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'application/json')],
-        subject: 'Akıllı Notlar Veritabanı Yedeği',
+        subject: 'Note2Card Veritabanı Yedeği',
         text:
-            'Akıllı Notlar yerel yedeği (${payload.courses.length} ders, ${payload.topics.length} konu, ${payload.cards.length} kart).',
+            'Note2Card yerel yedeği (${payload.courses.length} ders, ${payload.topics.length} konu, ${payload.cards.length} kart).',
       );
       return payload;
     } catch (e) {

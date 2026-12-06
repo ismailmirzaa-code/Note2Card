@@ -40,7 +40,7 @@ class StudyNotesApp extends StatelessWidget {
     );
 
     return MaterialApp(
-      title: 'Akıllı Notlar',
+      title: 'Note2Card',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
       darkTheme: AppTheme.darkTheme,
