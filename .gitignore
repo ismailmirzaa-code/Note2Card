@@ -1,0 +1,57 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+
+# IntelliJ / Android Studio / VS Code
+*.iml
+*.ipr
+*.iws
+.idea/
+.vscode/
+
+# Flutter / Dart / Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+/build/
+
+# Android / Gradle build & local SDK config
+android/.gradle/
+android/.kotlin/
+android/local.properties
+local.properties
+**/generated/
+
+# Signing keys & secrets (NEVER commit)
+*.jks
+*.keystore
+key.properties
+android/key.properties
+.env
+.env.*
+*.pem
+*.p12
+*.pfx
+google-services.json
+GoogleService-Info.plist
+
+# Personal study backups & local SQLite databases
+akilli_notlar_yedek_*.json
+*yedek*.json
+*backup*.json
+*.db
+*.sqlite
+*.sqlite3
